@@ -1,0 +1,125 @@
+---
+/**
+ * Contact.astro
+ * Contact section with social links and email.
+ * Features: Contact information display, email link, WeChat info,
+ * social media links.
+ * Task: T2.7 - Phase 2
+ */
+
+import content from '../data/content.json';
+import SocialIcon from './SocialIcon.astro';
+
+const contactContent = content.contact;
+const platforms = content.videos.platforms;
+---
+
+<section id="contact" class="section bg-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <header class="text-center mb-12 md:mb-16 scroll-animate">
+      <h2 class="text-h1 text-text-primary mb-4">
+        {contactContent.heading}
+      </h2>
+      <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+      <p class="text-body text-text-secondary max-w-2xl mx-auto">
+        {contactContent.subheading}
+      </p>
+    </header>
+
+    <!-- Contact Cards -->
+    <div class="max-w-4xl mx-auto scroll-animate">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <!-- Email Card -->
+        <a
+          href={`mailto:${contactContent.email}`}
+          class="card p-6 md:p-8 flex items-start gap-4 group"
+        >
+          <div class="p-3 rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+            <SocialIcon platform="email" size={28} />
+          </div>
+          <div>
+            <h3 class="text-h3 text-text-primary mb-1 group-hover:text-primary transition-colors duration-300">
+              电子邮箱
+            </h3>
+            <p class="text-body text-text-secondary break-all">
+              {contactContent.email}
+            </p>
+            <p class="text-small text-primary mt-2 flex items-center gap-1">
+              <span>发送邮件</span>
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </p>
+          </div>
+        </a>
+
+        <!-- WeChat Card -->
+        <div class="card p-6 md:p-8 flex items-start gap-4 group">
+          <div class="p-3 rounded-xl bg-[#07C160]/10 text-[#07C160]">
+            <SocialIcon platform="wechat" size={28} />
+          </div>
+          <div>
+            <h3 class="text-h3 text-text-primary mb-1">
+              微信
+            </h3>
+            <p class="text-body text-text-secondary">
+              微信号: <span class="font-medium text-text-primary">{contactContent.wechat}</span>
+            </p>
+            <p class="text-small text-text-secondary mt-2">
+              添加微信咨询课程详情
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="mt-12 text-center scroll-animate">
+        <h3 class="text-h3 text-text-primary mb-6">
+          在社交媒体上关注我
+        </h3>
+        <div class="flex items-center justify-center gap-4 md:gap-6">
+          <!-- YouTube -->
+          <a
+            href={platforms[0].url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-full bg-neutral-light text-text-secondary hover:bg-platform-youtube hover:text-white transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg group"
+            aria-label="YouTube"
+          >
+            <SocialIcon platform="youtube" size={28} />
+          </a>
+
+          <!-- Bilibili -->
+          <a
+            href={platforms[1].url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-full bg-neutral-light text-text-secondary hover:bg-platform-bilibili hover:text-white transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg group"
+            aria-label="哔哩哔哩"
+          >
+            <SocialIcon platform="bilibili" size={28} />
+          </a>
+
+          <!-- Xiaohongshu -->
+          <a
+            href={platforms[2].url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p-4 rounded-full bg-neutral-light text-text-secondary hover:bg-platform-xiaohongshu hover:text-white transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lg group"
+            aria-label="小红书"
+          >
+            <SocialIcon platform="xiaohongshu" size={28} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Decorative Quote -->
+      <div class="mt-12 text-center">
+        <blockquote class="text-body text-text-secondary italic max-w-lg mx-auto">
+          "瑜伽是一段旅程，让我们一起在这段旅程中相遇"
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>

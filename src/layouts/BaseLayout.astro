@@ -1,0 +1,203 @@
+---
+/**
+ * BaseLayout.astro
+ * Main layout component for the yoga instructor website.
+ * Includes SEO meta tags optimized for Chinese search engines (Baidu).
+ */
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  canonicalUrl?: string;
+}
+
+const {
+  title = '瑜伽教练 - 专业瑜伽教学 | 在线瑜伽课程',
+  description = '跟随专业瑜伽教练学习，提供在线瑜伽课程。哈他瑜伽、流瑜伽、阴瑜伽教学视频，让身心达到平衡与和谐。',
+  keywords = '瑜伽教练,在线瑜伽,瑜伽教学,瑜伽视频,哈他瑜伽,流瑜伽,阴瑜伽,瑜伽课程,瑜伽练习',
+  image = '/images/og-image.svg',
+  canonicalUrl = Astro.url.href
+} = Astro.props;
+
+// Construct full image URL for Open Graph
+const ogImageUrl = new URL(image, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- Character encoding and viewport -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary Meta Tags (Baidu SEO Optimized) -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+
+    <!-- Author and Generator -->
+    <meta name="author" content="瑜伽教练" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.svg" />
+
+    <!-- Open Graph / Facebook (for sharing) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="瑜伽教练" />
+
+    <!-- Twitter Card (for WeChat and other platforms) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Baidu-specific meta tags -->
+    <meta name="robots" content="index, follow" />
+    <meta name="baiduspider" content="index, follow" />
+    <meta name="applicable-device" content="pc,mobile" />
+    <meta name="mobile-agent" content="format=html5;url={canonicalUrl}" />
+
+    <!-- WeChat browser optimization -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Theme color for mobile browsers -->
+    <meta name="theme-color" content="#8B9A7D" />
+    <meta name="msapplication-TileColor" content="#8B9A7D" />
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- JSON-LD Structured Data for SEO -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "瑜伽教练",
+      "jobTitle": "专业瑜伽教练",
+      "description": "专业瑜伽教练，提供在线瑜伽课程教学",
+      "url": canonicalUrl,
+      "image": ogImageUrl,
+      "sameAs": [
+        "https://youtube.com/@channel",
+        "https://space.bilibili.com/xxx",
+        "https://www.xiaohongshu.com/user/xxx"
+      ],
+      "knowsAbout": ["瑜伽", "哈他瑜伽", "流瑜伽", "阴瑜伽", "冥想"],
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "在线瑜伽教学",
+          "description": "专业在线瑜伽课程，包含哈他瑜伽、流瑜伽、阴瑜伽等多种风格"
+        }
+      }
+    })} />
+
+    <!-- Import global styles -->
+    <style is:global>
+      @import '../styles/global.css';
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-neutral-light antialiased">
+    <!-- Skip to main content link for accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg"
+    >
+      跳转到主要内容
+    </a>
+
+    <!-- Main slot for page content -->
+    <slot />
+
+    <!-- Smooth scroll and scroll animations -->
+    <script>
+      // Enhanced smooth scroll navigation with header offset
+      function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+              const targetElement = document.querySelector(targetId);
+              if (targetElement) {
+                // Get header height for offset
+                const header = document.getElementById('main-header');
+                const headerHeight = header ? header.offsetHeight : 0;
+                const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+
+                window.scrollTo({
+                  top: targetPosition,
+                  behavior: 'smooth'
+                });
+
+                // Update URL hash without jumping
+                history.pushState(null, '', targetId);
+              }
+            }
+          });
+        });
+      }
+
+      // Intersection Observer for scroll animations
+      function initScrollAnimations() {
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (prefersReducedMotion) {
+          // If user prefers reduced motion, make all elements visible immediately
+          document.querySelectorAll('.scroll-animate').forEach(el => {
+            el.classList.add('is-visible');
+          });
+          return;
+        }
+
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px 0px -50px 0px',
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              // Optionally stop observing after animation
+              // observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        // Observe all elements with scroll-animate class
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+          observer.observe(el);
+        });
+      }
+
+      // Initialize when DOM is ready
+      document.addEventListener('DOMContentLoaded', () => {
+        initSmoothScroll();
+        initScrollAnimations();
+      });
+
+      // Also run on page load for Astro client-side navigation
+      initSmoothScroll();
+      initScrollAnimations();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+---
+/**
+ * Hero.astro
+ * Hero section with full-width background image.
+ * Features: Full viewport height on mobile (80vh desktop), gradient overlay,
+ * centered text with fade-in animation, subtle scroll indicator.
+ * Task: T2.3 - Phase 2
+ */
+
+import content from '../data/content.json';
+
+export interface Props {
+  backgroundImage?: string;
+}
+
+// Use SVG placeholder, or actual WebP image when available
+const { backgroundImage = '/images/hero-bg.svg' } = Astro.props;
+const heroContent = content.hero;
+---
+
+<section
+  id="hero"
+  class="relative min-h-screen md:min-h-[80vh] flex items-center justify-center overflow-hidden"
+>
+  <!-- Background Image with Gradient Overlay -->
+  <div class="absolute inset-0 z-0">
+    <!-- Placeholder gradient background (shows if image fails to load) -->
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-secondary/10 to-neutral-warm"></div>
+
+    <!-- Background Image -->
+    <div
+      class="absolute inset-0 bg-cover bg-center bg-no-repeat hero-bg"
+      style={`background-image: url('${backgroundImage}');`}
+    ></div>
+
+    <!-- Gradient Overlay for text readability -->
+    <div class="absolute inset-0 bg-gradient-to-b from-neutral-light/60 via-neutral-light/40 to-neutral-light/70"></div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 container-custom text-center px-4 py-20">
+    <!-- Greeting / Welcome -->
+    <p class="text-text-secondary text-body md:text-lg mb-4 opacity-0 animate-fade-in-up">
+      {heroContent.greeting}
+    </p>
+
+    <!-- Trainer Name -->
+    <h1 class="text-hero md:text-5xl lg:text-6xl text-text-primary font-bold mb-4 opacity-0 animate-fade-in-up animation-delay-100 text-balance">
+      {heroContent.name}
+    </h1>
+
+    <!-- Title / Role -->
+    <p class="text-h3 md:text-h2 text-primary font-medium mb-6 opacity-0 animate-fade-in-up animation-delay-200">
+      {heroContent.title}
+    </p>
+
+    <!-- Tagline -->
+    <p class="text-body md:text-lg text-text-secondary max-w-xl mx-auto mb-12 opacity-0 animate-fade-in-up animation-delay-300 text-balance">
+      {heroContent.tagline}
+    </p>
+
+    <!-- CTA Button -->
+    <div class="opacity-0 animate-fade-in-up animation-delay-400">
+      <a
+        href="#videos"
+        class="btn-primary inline-flex items-center gap-2"
+      >
+        <span>观看视频教程</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 opacity-0 animate-fade-in animation-delay-500">
+    <a
+      href="#about"
+      class="flex flex-col items-center gap-2 text-text-secondary hover:text-primary transition-colors duration-300"
+      aria-label="向下滚动到关于部分"
+    >
+      <span class="text-small">向下滚动</span>
+      <div class="animate-bounce-gentle">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* Hero background styling */
+  .hero-bg {
+    filter: brightness(0.95) saturate(0.9);
+    transition: transform 0.3s ease;
+  }
+
+  /* Subtle parallax effect on scroll (optional enhancement) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-bg {
+      will-change: transform;
+    }
+  }
+
+  /* Custom animation for fade-in-up */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+  }
+
+  /* Animation delays */
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+</style>

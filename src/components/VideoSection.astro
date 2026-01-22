@@ -1,0 +1,56 @@
+---
+/**
+ * VideoSection.astro
+ * Video platforms section with three platform cards.
+ * Features: Section header, grid of platform cards (YouTube, Bilibili, Xiaohongshu).
+ * Task: T2.6 - Phase 2
+ */
+
+import content from '../data/content.json';
+import PlatformCard from './PlatformCard.astro';
+
+const videosContent = content.videos;
+
+// Map platform names to lowercase for component props
+const platformMap: Record<string, 'youtube' | 'bilibili' | 'xiaohongshu'> = {
+  'YouTube': 'youtube',
+  'Bilibili': 'bilibili',
+  'Xiaohongshu': 'xiaohongshu'
+};
+---
+
+<section id="videos" class="section bg-neutral-light">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <header class="text-center mb-12 md:mb-16 scroll-animate">
+      <h2 class="text-h1 text-text-primary mb-4">
+        {videosContent.heading}
+      </h2>
+      <div class="w-16 h-1 bg-primary mx-auto rounded-full mb-4"></div>
+      <p class="text-body text-text-secondary max-w-2xl mx-auto">
+        {videosContent.subheading}
+      </p>
+    </header>
+
+    <!-- Platform Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 scroll-animate-stagger">
+      {videosContent.platforms.map((platform) => (
+        <PlatformCard
+          name={platform.name}
+          nameCn={platform.nameCn}
+          description={platform.description}
+          url={platform.url}
+          followers={platform.followers}
+          platform={platformMap[platform.name]}
+        />
+      ))}
+    </div>
+
+    <!-- Additional Info -->
+    <div class="text-center mt-12">
+      <p class="text-text-secondary text-small">
+        点击卡片即可跳转到对应平台观看完整视频教程
+      </p>
+    </div>
+  </div>
+</section>

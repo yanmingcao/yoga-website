@@ -1,0 +1,43 @@
+---
+/**
+ * index.astro
+ * Main landing page for the yoga instructor website.
+ * Single page application with all sections assembled.
+ * Updated: Phase 2 complete - all components integrated.
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import VideoSection from '../components/VideoSection.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+// Page-specific SEO data
+const pageTitle = '瑜伽教练 - 专业瑜伽教学 | 在线瑜伽课程';
+const pageDescription = '跟随专业瑜伽教练学习，提供在线瑜伽课程。哈他瑜伽、流瑜伽、阴瑜伽教学视频，让身心达到平衡与和谐。';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <!-- Fixed Header Navigation -->
+  <Header />
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section - Full viewport with gradient overlay -->
+    <Hero />
+
+    <!-- About Section - Two-column layout with profile -->
+    <About />
+
+    <!-- Video Platforms Section - Grid of platform cards -->
+    <VideoSection />
+
+    <!-- Contact Section - Contact info and social links -->
+    <Contact />
+  </main>
+
+  <!-- Footer -->
+  <Footer />
+</BaseLayout>

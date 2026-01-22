@@ -1,0 +1,64 @@
+{
+  "site": {
+    "title": "瑜伽教练 - 专业瑜伽教学",
+    "description": "跟随专业瑜伽教练学习，在线瑜伽课程，让身心达到平衡与和谐"
+  },
+  "hero": {
+    "greeting": "欢迎来到瑜伽世界",
+    "name": "[教练名字]",
+    "title": "专业瑜伽教练",
+    "tagline": "让每一次呼吸，都成为与自己对话的时刻"
+  },
+  "about": {
+    "heading": "关于我",
+    "bio": "我是一名热爱瑜伽的教练，拥有多年的教学经验。从瑜伽中，我找到了身心的平衡与内在的宁静，并希望将这份美好分享给每一位学员。",
+    "certifications": [
+      "RYT-200认证瑜伽教练",
+      "阴瑜伽认证教练",
+      "流瑜伽认证教练"
+    ],
+    "philosophy": "瑜伽不仅是身体的练习，更是心灵的修行。在这个快节奏的时代，让我们一起放慢脚步，通过瑜伽找到内心的平静与力量。"
+  },
+  "videos": {
+    "heading": "观看我的瑜伽视频",
+    "subheading": "在以下平台关注我，获取更多瑜伽教学内容",
+    "platforms": [
+      {
+        "name": "YouTube",
+        "nameCn": "YouTube",
+        "description": "高清瑜伽教学视频，完整课程分享",
+        "url": "https://youtube.com/@channel",
+        "followers": "10万+"
+      },
+      {
+        "name": "Bilibili",
+        "nameCn": "哔哩哔哩",
+        "description": "瑜伽教程与日常分享，弹幕互动",
+        "url": "https://space.bilibili.com/xxx",
+        "followers": "5万+"
+      },
+      {
+        "name": "Xiaohongshu",
+        "nameCn": "小红书",
+        "description": "瑜伽穿搭与生活方式分享",
+        "url": "https://www.xiaohongshu.com/user/xxx",
+        "followers": "8万+"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "联系我",
+    "subheading": "有任何问题或合作意向，欢迎联系我",
+    "email": "yoga@example.com",
+    "wechat": "yoga_instructor"
+  },
+  "footer": {
+    "copyright": "2026 [教练名字] 版权所有",
+    "links": [
+      { "text": "首页", "href": "#hero" },
+      { "text": "关于我", "href": "#about" },
+      { "text": "视频", "href": "#videos" },
+      { "text": "联系", "href": "#contact" }
+    ]
+  }
+}

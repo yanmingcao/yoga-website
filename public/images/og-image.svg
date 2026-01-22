@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" preserveAspectRatio="xMidYMid slice">
+  <!-- Open Graph image placeholder - 1200x630 standard size -->
+  <defs>
+    <linearGradient id="ogBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F5F0"/>
+      <stop offset="50%" style="stop-color:#E8E4DE"/>
+      <stop offset="100%" style="stop-color:#DFD7E7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#ogBg)"/>
+
+  <!-- Decorative lotus -->
+  <g transform="translate(150, 315)" opacity="0.3">
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#8B9A7D"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#8B9A7D" transform="rotate(45)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#8B9A7D" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#8B9A7D" transform="rotate(135)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#B8A9C9" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#B8A9C9" transform="rotate(225)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#B8A9C9" transform="rotate(270)"/>
+    <ellipse cx="0" cy="-60" rx="25" ry="80" fill="#B8A9C9" transform="rotate(315)"/>
+    <circle cx="0" cy="0" r="20" fill="#8B9A7D"/>
+  </g>
+
+  <!-- Main content area -->
+  <g transform="translate(600, 200)">
+    <!-- Title -->
+    <text x="0" y="0" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="72" font-weight="600" fill="#2D3436">
+      瑜伽教练
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="70" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="36" fill="#8B9A7D">
+      专业瑜伽教学
+    </text>
+
+    <!-- Tagline -->
+    <text x="0" y="140" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="24" fill="#636E72">
+      让每一次呼吸，都成为与自己对话的时刻
+    </text>
+  </g>
+
+  <!-- Decorative line -->
+  <line x1="400" y1="280" x2="800" y2="280" stroke="#8B9A7D" stroke-width="2" opacity="0.5"/>
+
+  <!-- Platform icons representation -->
+  <g transform="translate(600, 480)">
+    <!-- YouTube -->
+    <circle cx="-80" cy="0" r="30" fill="#FF0000" opacity="0.8"/>
+    <!-- Bilibili -->
+    <circle cx="0" cy="0" r="30" fill="#00A1D6" opacity="0.8"/>
+    <!-- Xiaohongshu -->
+    <circle cx="80" cy="0" r="30" fill="#FF2442" opacity="0.8"/>
+  </g>
+
+  <!-- Border -->
+  <rect x="20" y="20" width="1160" height="590" fill="none" stroke="#8B9A7D" stroke-width="2" rx="10" opacity="0.3"/>
+</svg>

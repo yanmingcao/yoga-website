@@ -1,0 +1,215 @@
+---
+/**
+ * Header.astro
+ * Navigation header component with fixed positioning.
+ * Features: Fixed top navigation, smooth scroll links, mobile hamburger menu.
+ * Task: T2.1 - Phase 2
+ */
+
+import content from '../data/content.json';
+
+// Navigation items with Chinese text
+const navItems = [
+  { text: '首页', href: '#hero' },
+  { text: '关于我', href: '#about' },
+  { text: '视频教程', href: '#videos' },
+  { text: '联系方式', href: '#contact' }
+];
+---
+
+<header
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  id="main-header"
+>
+  <nav class="container-custom">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo / Brand -->
+      <a
+        href="#hero"
+        class="text-lg md:text-xl font-semibold text-text-primary hover:text-primary transition-colors"
+      >
+        <span class="hidden sm:inline">{content.hero.name}</span>
+        <span class="sm:hidden">瑜伽</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <ul class="hidden md:flex items-center space-x-8">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-link text-text-secondary hover:text-primary transition-colors duration-300 py-2 relative"
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        class="md:hidden p-2 text-text-secondary hover:text-primary transition-colors"
+        id="mobile-menu-btn"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          class="w-6 h-6 hamburger-icon"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+        <svg
+          class="w-6 h-6 close-icon hidden"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div
+      id="mobile-menu"
+      class="md:hidden hidden"
+      aria-labelledby="mobile-menu-btn"
+    >
+      <ul class="py-4 space-y-2 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg mt-2">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="mobile-nav-link block px-4 py-3 text-text-secondary hover:text-primary hover:bg-primary/5 transition-colors duration-300"
+            >
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* Header background states */
+  header {
+    background-color: transparent;
+  }
+
+  header.scrolled {
+    @apply bg-white/95 backdrop-blur-sm shadow-sm;
+  }
+
+  /* Nav link hover underline effect */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  /* Mobile menu animation */
+  #mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  #mobile-menu.open {
+    display: block;
+    max-height: 300px;
+  }
+</style>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('main-header');
+
+  function handleScroll() {
+    if (window.scrollY > 50) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+  }
+
+  // Initial check
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamburgerIcon = mobileMenuBtn?.querySelector('.hamburger-icon');
+  const closeIcon = mobileMenuBtn?.querySelector('.close-icon');
+
+  function toggleMobileMenu() {
+    const isOpen = mobileMenu?.classList.contains('open');
+
+    if (isOpen) {
+      mobileMenu?.classList.remove('open');
+      hamburgerIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn?.setAttribute('aria-label', '打开菜单');
+    } else {
+      mobileMenu?.classList.add('open');
+      hamburgerIcon?.classList.add('hidden');
+      closeIcon?.classList.remove('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'true');
+      mobileMenuBtn?.setAttribute('aria-label', '关闭菜单');
+    }
+  }
+
+  mobileMenuBtn?.addEventListener('click', toggleMobileMenu);
+
+  // Close mobile menu when clicking a link
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  mobileNavLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.remove('open');
+      hamburgerIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (
+      mobileMenu?.classList.contains('open') &&
+      !mobileMenu?.contains(target) &&
+      !mobileMenuBtn?.contains(target)
+    ) {
+      toggleMobileMenu();
+    }
+  });
+</script>

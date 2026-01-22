@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <!-- Apple Touch Icon - 180x180 with lotus design -->
+  <!-- Solid background for touch icon -->
+  <rect width="180" height="180" fill="#8B9A7D" rx="40"/>
+
+  <!-- Lotus flower design -->
+  <g transform="translate(90, 90)">
+    <!-- Outer petals -->
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#F5F5F0" opacity="0.9"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#F5F5F0" opacity="0.9" transform="rotate(45)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#F5F5F0" opacity="0.9" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#F5F5F0" opacity="0.9" transform="rotate(135)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#B8A9C9" opacity="0.9" transform="rotate(180)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#B8A9C9" opacity="0.9" transform="rotate(225)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#B8A9C9" opacity="0.9" transform="rotate(270)"/>
+    <ellipse cx="0" cy="-30" rx="18" ry="45" fill="#B8A9C9" opacity="0.9" transform="rotate(315)"/>
+
+    <!-- Inner petals -->
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#F5F5F0" transform="rotate(22.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#F5F5F0" transform="rotate(67.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#F5F5F0" transform="rotate(112.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#F5F5F0" transform="rotate(157.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#E8E4DE" transform="rotate(202.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#E8E4DE" transform="rotate(247.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#E8E4DE" transform="rotate(292.5)"/>
+    <ellipse cx="0" cy="-20" rx="12" ry="30" fill="#E8E4DE" transform="rotate(337.5)"/>
+
+    <!-- Center -->
+    <circle cx="0" cy="0" r="15" fill="#E8E4DE"/>
+    <circle cx="0" cy="0" r="8" fill="#B8A9C9"/>
+  </g>
+</svg>
